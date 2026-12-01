@@ -8,6 +8,7 @@ Run each code block as ONE shell call, whole. Every block is complete on its own
 - What you end with: an OpenAI-compatible server. Model name in requests: `aeon-xs`.
 - Validated hardware: NVIDIA DGX Spark only, as 1, 2 or 4 units. Nothing else has a recipe.
 - Weights: <https://huggingface.co/AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS> (public, no token needed)
+- Seats 2 to 5 download the `vllm` branch of that repo: the 80 files of `vllm/`, flat at its root (108 GB). Aeon Bench verified runs pin `hf_link=AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS@39b394e97cf3b3e6a996e5e56a32cd16eeb3f4a8`, that branch's commit.
 - Guides for people: <https://github.com/AEON-7/Aeon3.8-Flash-Next-Ultimate-Uncensored>
 
 ## Rules
@@ -164,7 +165,7 @@ Image: `ghcr.io/aeon-7/aeon-vllm-ultimate:2026-11-25-v0.33.0-omni-dflash2-ngram-
 
 ```sh
 export PATH="$HOME/hf-cli/bin:$PATH"
-hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --include 'vllm/*' --local-dir /models/aeon-xs
+hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --revision vllm --local-dir /models/aeon-xs/vllm
 hf download incoai/Qwen3.8-Flash-Next-DFlash2 --local-dir /models/dflash2
 ```
 
@@ -230,7 +231,7 @@ Image: `ghcr.io/aeon-7/aeon-vllm-ultimate:2026-11-23-v0.33.0-omni-dflash2` (dige
 
 ```sh
 export PATH="$HOME/hf-cli/bin:$PATH"
-hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --include 'vllm/*' --local-dir /models/aeon-xs
+hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --revision vllm --local-dir /models/aeon-xs/vllm
 hf download incoai/Qwen3.8-Flash-Next-DFlash2 --local-dir /models/dflash2
 ```
 

@@ -4,7 +4,7 @@
 
 > First time? Do the three steps in [Before you start](before-you-start.md), then come back here.
 
-> **Hardware** 1 DGX Spark, 128 GB, NVMe · **Download** 108 GB (`vllm/`) plus the DFlash2 drafter · **Context** 131K · **Images** on · **Engine** AEON vLLM Ultimate with the n-gram table on disk
+> **Hardware** 1 DGX Spark, 128 GB, NVMe · **Download** 108 GB (the `vllm` branch) plus the DFlash2 drafter · **Context** 131K · **Images** on · **Engine** AEON vLLM Ultimate with the n-gram table on disk
 
 > **Status: validated, and reproducible from the public image.** The stock `2026-11-23-v0.33.0-omni-dflash2` image keeps the 28.8 GB n-gram table in pinned host RAM. On a Spark that RAM is the same 121 GiB pool as the weights, so that image does not fit on one box. This seat uses the public `2026-11-25-v0.33.0-omni-dflash2-ngram-disk` image, which keeps the table on NVMe, maps it into memory, and lets the kernel's page cache hold the hot part. A manifest lets later boots reuse the table. Mount a host directory at `/ple` for those files. Do not bind-mount Python patch files; they are already in the image. **Do not run these commands on the 2026-11-23 image alone. It will not fit.**
 
@@ -23,7 +23,7 @@ Image: `ghcr.io/aeon-7/aeon-vllm-ultimate:2026-11-25-v0.33.0-omni-dflash2-ngram-
 **1. Download** the vLLM weights and the DFlash2 drafter:
 
 ```sh
-hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --include 'vllm/*' --local-dir /models/aeon-xs
+hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --revision vllm --local-dir /models/aeon-xs/vllm
 hf download incoai/Qwen3.8-Flash-Next-DFlash2 --local-dir /models/dflash2
 ```
 

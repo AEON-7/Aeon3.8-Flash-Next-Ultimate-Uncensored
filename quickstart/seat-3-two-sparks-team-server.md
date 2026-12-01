@@ -4,7 +4,7 @@
 
 > First time? Do the three steps in [Before you start](before-you-start.md), then come back here.
 
-> **Hardware** 2 DGX Sparks linked over RoCE · **Download** 108 GB (`vllm/`) plus the DFlash2 drafter, shared over NFS or fetched on both · **Context** 131K · **Images** on, two per request · **Engine** AEON vLLM Ultimate, tensor-parallel, DFlash2
+> **Hardware** 2 DGX Sparks linked over RoCE · **Download** 108 GB (the `vllm` branch) plus the DFlash2 drafter, shared over NFS or fetched on both · **Context** 131K · **Images** on, two per request · **Engine** AEON vLLM Ultimate, tensor-parallel, DFlash2
 
 | | one user | 16 at once (total) |
 |---|---|---|
@@ -35,7 +35,7 @@ Image: `ghcr.io/aeon-7/aeon-vllm-ultimate:2026-11-23-v0.33.0-omni-dflash2`. Pin 
 **1. Download** the weights on one node and share them over NFS, or on both. Also fetch the DFlash2 drafter, which the default recipe mounts at `/draft`:
 
 ```sh
-hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --include 'vllm/*' --local-dir /models/aeon-xs
+hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --revision vllm --local-dir /models/aeon-xs/vllm
 hf download incoai/Qwen3.8-Flash-Next-DFlash2 --local-dir /models/dflash2
 ```
 

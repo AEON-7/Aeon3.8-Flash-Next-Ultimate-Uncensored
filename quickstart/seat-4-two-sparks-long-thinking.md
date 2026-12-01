@@ -4,7 +4,7 @@
 
 > First time? Do the three steps in [Before you start](before-you-start.md), then come back here.
 
-> **Hardware** 2 DGX Sparks linked over RoCE · **Download** 108 GB (`vllm/`), no drafter · **Context** **256K** · **Images** on · **Engine** AEON vLLM Ultimate, tensor-parallel, MTP head
+> **Hardware** 2 DGX Sparks linked over RoCE · **Download** 108 GB (the `vllm` branch), no drafter · **Context** **256K** · **Images** on · **Engine** AEON vLLM Ultimate, tensor-parallel, MTP head
 
 | measured 25 November 2026, recommended sampling | one user | four at once (total) |
 |---|---|---|

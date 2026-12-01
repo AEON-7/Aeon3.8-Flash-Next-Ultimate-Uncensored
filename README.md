@@ -52,6 +52,25 @@ repetition_penalty 1.0
 
 Seats 2 to 5 apply them by default. On Seat 1 your app sends them with each request.
 
+## Which files to download
+
+The weights are one Hugging Face repo, [Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS](https://huggingface.co/AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS), with two branches:
+
+| Branch | Contents | Size | Use with |
+|---|---|---|---|
+| [`main`](https://huggingface.co/AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS/tree/main) | Everything: the Strata pack at the root, the GGUFs, the MTP pack, the Strata drafter, and the vLLM build in `vllm/` | 214 GB | the full archive. Seat 1 (Strata) downloads it without `vllm/` |
+| [`vllm`](https://huggingface.co/AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS/tree/vllm) | The vLLM build only: the 80 files of `vllm/`, byte for byte, flat at the root | 108 GB | Seats 2 to 5 (AEON vLLM Ultimate), plain vLLM, and Aeon Bench verified runs |
+
+Seats 2 to 5 download the `vllm` branch:
+
+```sh
+hf download AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS --revision vllm --local-dir /models/aeon-xs/vllm
+```
+
+That puts the files where every AEON vLLM Ultimate recipe mounts them, `MODEL=/models/aeon-xs/vllm`. If you already pulled `vllm/` from `main` with `--include 'vllm/*' --local-dir /models/aeon-xs`, you have the same files in the same place, so there is nothing to redo. Plain vLLM can also load the branch straight from the Hub with `--revision vllm`.
+
+**Aeon Bench verified runs** pin the branch commit, not `main`: `hf_link=AEON-7/Aeon3.8-Flash-Next-ULTIMATE-UNCENSORED-NVFP4-XS@39b394e97cf3b3e6a996e5e56a32cd16eeb3f4a8` (the `vllm` branch as of 30 November 2026). The pod hash-checks every served weight file against that commit, so serve exactly the folder the command above produces.
+
 ## Where everything is
 
 | What | Where |
